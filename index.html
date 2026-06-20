@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarsar Dental — Cabinet Dentaire à Marrakech</title>
+<meta name="description" content="Sarsar Dental, cabinet dentaire de prestige à Marrakech. Nettoyage, blanchiment, détartrage, chirurgie dentaire et soins sur-mesure.">
+
+<style>
+  :root {
+    --white: #ffffff;
+    --ink: #161616;
+    --gray: #9a9a9a;
+    --gray-light: #c8c8c8;
+    --line: #e7e5e2;
+    --accent: #3d5c56;
+    --accent-soft: #eef1f0;
+    --bg-section: #fafaf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Neue Display', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  @font-face {
+    font-family: 'Display';
+    src: local('Avenir Next'), local('Helvetica Neue');
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ===== Reduced motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== Header ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .logo .dot { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links a {
+    position: relative;
+    color: var(--ink);
+    padding-bottom: 4px;
+    transition: color 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--ink);
+    padding: 10px 22px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .nav-cta:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .nav-toggle { display: none; }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding: 200px 0 140px;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow .ln { width: 28px; height: 1px; background: var(--accent); display: inline-block; }
+
+  .hero h1 {
+    font-size: 64px;
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p.lead {
+    font-size: 17px;
+    color: #4a4a4a;
+    line-height: 1.7;
+    max-width: 460px;
+    margin-bottom: 44px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 16px 32px;
+    transition: background 0.25s ease;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+
+  .btn-text {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+  }
+  .btn-text:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Signature line-art tooth chart */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1/1.15;
+    border: 1px solid var(--line);
+    background: var(--bg-section);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+  }
+  .hero-visual svg { width: 100%; height: 100%; }
+  .hero-visual .tag {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    font-size: 10px;
+    color: var(--gray);
+  }
+  .hero-visual .tag-top {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-size: 10px;
+    color: var(--gray);
+    text-align: right;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    margin-top: 110px;
+  }
+  .stat {
+    padding: 32px 0 0;
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+  .stat:first-child { border-left: none; padding-left: 0; }
+  .stat .num {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .stat .label {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ===== Section generic ===== */
+  section { padding: 130px 0; }
+  .section-bg { background: var(--bg-section); }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .section-head h2 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ===== About / Approach ===== */
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .approach-card {
+    padding: 40px 32px 40px 0;
+    border-right: 1px solid var(--line);
+  }
+  .approach-card:last-child { border-right: none; }
+  .approach-card .idx {
+    font-size: 11px;
+    color: var(--gray-light);
+    margin-bottom: 24px;
+  }
+  .approach-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .approach-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ===== Services ===== */
+  .service-row {
+    display: grid;
+    grid-template-columns: 60px 1.4fr 1.6fr 100px;
+    gap: 30px;
+    align-items: center;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s ease;
+  }
+  .service-row:first-of-type { border-top: 1px solid var(--line); }
+  .service-row:hover { background: var(--bg-section); }
+
+  .service-row .code {
+    font-size: 11px;
+    color: var(--gray-light);
+  }
+  .service-row h3 {
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .service-row p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .service-row .arrow {
+    text-align: right;
+    font-size: 18px;
+    color: var(--gray-light);
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+  .service-row:hover .arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ===== Testimonial / quote band ===== */
+  .quote-band {
+    padding: 110px 0;
+    text-align: center;
+  }
+  .quote-band blockquote {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.45;
+    max-width: 760px;
+    margin: 0 auto 28px;
+    letter-spacing: -0.005em;
+  }
+  .quote-band .who {
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  /* ===== Contact / Appointment ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px;
+  }
+
+  .contact-info .info-item {
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .contact-info .info-item:last-child { border-bottom: 1px solid var(--line); }
+  .contact-info .info-item .label {
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .contact-info .info-item .value {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .contact-info .info-item .value a:hover { color: var(--accent); }
+
+  form .field {
+    margin-bottom: 26px;
+  }
+  form .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  form label {
+    display: block;
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  form input, form select, form textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    padding: 10px 0;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.25s ease;
+  }
+  form input:focus, form select:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  form textarea { resize: vertical; min-height: 90px; }
+  form select { appearance: none; cursor: pointer; }
+
+  .submit-btn {
+    background: var(--ink);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 17px 38px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    margin-top: 10px;
+  }
+  .submit-btn:hover { background: var(--accent); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .form-note {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+
+  .form-status {
+    margin-top: 18px;
+    font-size: 14px;
+    display: none;
+  }
+  .form-status.show { display: block; }
+  .form-status.success { color: var(--accent); }
+  .form-status.error { color: #b04040; }
+
+  /* ===== Map ===== */
+  .map-wrap {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    height: 280px;
+    overflow: hidden;
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; filter: grayscale(0.3) contrast(1.05); }
+
+  /* ===== Footer ===== */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 60px 0 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .footer-grid .f-logo {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .footer-grid p.f-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .footer-grid h4 {
+    font-size: 11px;
+    color: var(--gray);
+    margin-bottom: 18px;
+    letter-spacing: 0.05em;
+  }
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { margin-bottom: 12px; font-size: 14px; }
+  .footer-grid li a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* ===== Section anchor offset ===== */
+  section[id] { scroll-margin-top: 90px; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 880px) {
+    .wrap { padding: 0 24px; }
+    .nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; font-size: 13px; }
+    .hero { padding: 140px 0 80px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 50px; }
+    .hero h1 { font-size: 40px; }
+    .hero-visual { order: -1; aspect-ratio: 1.3/1; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+    .stat:nth-child(3) { border-left: none; padding-left: 0; }
+    .section-head { grid-template-columns: 1fr; gap: 20px; }
+    .section-head h2 { font-size: 30px; }
+    .approach-grid { grid-template-columns: 1fr; }
+    .approach-card { border-right: none; border-bottom: 1px solid var(--line); padding: 32px 0; }
+    .service-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
+    .service-row .arrow { display: none; }
+    .quote-band blockquote { font-size: 22px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    form .field-row { grid-template-columns: 1fr; gap: 0; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    section { padding: 80px 0; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">SARSAR<span class="dot">.</span>DENTAL</a>
+    <div class="nav-links">
+      <a href="#home">Accueil</a>
+      <a href="#about">Cabinet</a>
+      <a href="#services">Soins</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Prendre Rendez-vous</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== HOME / HERO ===================== -->
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow mono"><span class="ln"></span>Cabinet dentaire — Marrakech</div>
+          <h1>L'art du soin,<br>la précision d'un <em>sourire.</em></h1>
+          <p class="lead">Sarsar Dental est un cabinet dentaire de Marrakech où la rigueur clinique rencontre une attention discrète au détail. Chaque soin est pensé pour préserver, et révéler, votre sourire.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+            <a href="#services" class="btn-text">Découvrir nos soins</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <span class="tag-top mono">Fiche 04 — Arcade complète</span>
+          <svg viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Upper arch -->
+            <g stroke="#161616" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M150 30 C 90 30, 40 70, 35 130 C 33 150, 38 165, 50 170"/>
+              <path d="M150 30 C 210 30, 260 70, 265 130 C 267 150, 262 165, 250 170"/>
+              <!-- upper teeth marks -->
+              <path d="M70 55 L 65 95"/>
+              <path d="M95 40 L 88 82"/>
+              <path d="M122 33 L 116 76"/>
+              <path d="M150 30 L 146 74"/>
+              <path d="M178 33 L 184 76"/>
+              <path d="M205 40 L 212 82"/>
+              <path d="M230 55 L 235 95"/>
+              <path d="M50 100 L 42 135"/>
+              <path d="M250 100 L 258 135"/>
+            </g>
+            <!-- Lower arch -->
+            <g stroke="#3d5c56" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M150 310 C 90 310, 40 270, 35 210 C 33 190, 38 175, 50 170"/>
+              <path d="M150 310 C 210 310, 260 270, 265 210 C 267 190, 262 175, 250 170"/>
+              <path d="M70 285 L 65 245"/>
+              <path d="M95 300 L 88 258"/>
+              <path d="M122 307 L 116 264"/>
+              <path d="M150 310 L 146 266"/>
+              <path d="M178 307 L 184 264"/>
+              <path d="M205 300 L 212 258"/>
+              <path d="M230 285 L 235 245"/>
+              <path d="M50 240 L 42 205"/>
+              <path d="M250 240 L 258 205"/>
+            </g>
+            <circle cx="146" cy="74" r="3" fill="#3d5c56"/>
+            <line x1="146" y1="74" x2="190" y2="74" stroke="#3d5c56" stroke-width="0.6"/>
+            <text x="194" y="78" font-family="JetBrains Mono, monospace" font-size="9" fill="#9a9a9a" letter-spacing="0.5">N°11 — Incisive</text>
+          </svg>
+          <span class="tag mono">Cabinet Sarsar — Marrakech</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="num">12+</div>
+          <div class="label">années d'expertise<br>clinique à Marrakech</div>
+        </div>
+        <div class="stat">
+          <div class="num">100%</div>
+          <div class="label">protocoles de stérilisation<br>aux normes européennes</div>
+        </div>
+        <div class="stat">
+          <div class="num">6</div>
+          <div class="label">domaines de soins,<br>du préventif au chirurgical</div>
+        </div>
+        <div class="stat">
+          <div class="num">7j/7</div>
+          <div class="label">urgences dentaires<br>prises en charge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="section-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Une médecine dentaire pensée comme un soin de précision, pas comme un acte commercial.</h2>
+        <p>Au cœur de Marrakech, le cabinet Sarsar Dental a été conçu autour d'une idée simple&nbsp;: chaque patient mérite un diagnostic rigoureux, un plan de traitement clair, et un environnement où la technicité du soin ne sacrifie jamais le confort.</p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card">
+          <div class="idx mono">Diagnostic</div>
+          <h3>Une écoute clinique réelle</h3>
+          <p>Chaque consultation commence par un bilan complet — radiographies, historique, examen approfondi — avant toute proposition de traitement.</p>
+        </div>
+        <div class="approach-card">
+          <div class="idx mono">Équipement</div>
+          <h3>Technologie de pointe</h3>
+          <p>Imagerie numérique, instruments de stérilisation certifiés, matériaux biocompatibles : chaque soin s'appuie sur des outils à la hauteur de votre santé.</p>
+        </div>
+        <div class="approach-card">
+          <div class="idx mono">Suivi</div>
+          <h3>Un accompagnement continu</h3>
+          <p>Le soin ne s'arrête pas au fauteuil. Nous assurons un suivi personnalisé pour chaque patient, du premier rendez-vous à la dernière visite de contrôle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Nos soins</h2>
+        <p>Du nettoyage préventif à la chirurgie spécialisée, chaque acte est pratiqué avec la même exigence de précision et de douceur.</p>
+      </div>
+
+      <div class="services-list">
+
+        <div class="service-row">
+          <div class="code mono">01</div>
+          <h3>Nettoyage</h3>
+          <p>Élimination de la plaque et du tartre en surface pour une hygiène quotidienne renforcée et des gencives saines.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="service-row">
+          <div class="code mono">02</div>
+          <h3>Détartrage</h3>
+          <p>Traitement en profondeur des dépôts tartriques sous-gingivaux, essentiel à la prévention des maladies parodontales.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="service-row">
+          <div class="code mono">03</div>
+          <h3>Blanchiment dentaire</h3>
+          <p>Procédé de blanchiment professionnel pour un sourire visiblement plus lumineux, sans compromettre l'émail.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="service-row">
+          <div class="code mono">04</div>
+          <h3>Chirurgie dentaire</h3>
+          <p>Extractions, implants et interventions chirurgicales réalisés sous protocole strict, avec anesthésie adaptée à chaque patient.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="service-row">
+          <div class="code mono">05</div>
+          <h3>Soins conservateurs</h3>
+          <p>Traitement des caries et restaurations esthétiques pour préserver durablement la dent naturelle.</p>
+          <div class="arrow">→</div>
+        </div>
+
+        <div class="service-row">
+          <div class="code mono">06</div>
+          <h3>Orthodontie</h3>
+          <p>Correction de l'alignement dentaire par des solutions sur-mesure, discrètes et adaptées à chaque sourire.</p>
+          <div class="arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUOTE BAND ===================== -->
+  <section class="quote-band section-bg">
+    <div class="wrap">
+      <blockquote>« Un soin dentaire réussi est un soin que l'on remarque à peine — sinon par le sourire qu'il laisse derrière lui. »</blockquote>
+      <div class="who mono">Dr. Sarsar — Fondateur, Sarsar Dental</div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT / APPOINTMENT ===================== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Prendre rendez-vous</h2>
+        <p>Remplissez le formulaire ci-contre, notre équipe vous recontacte sous 24h pour confirmer votre créneau. Pour une urgence, appelez-nous directement.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="label mono">Adresse</div>
+            <div class="value">Avenue Mohammed VI, Marrakech, Maroc</div>
+          </div>
+          <div class="info-item">
+            <div class="label mono">Téléphone</div>
+            <div class="value"><a href="tel:+212500000000">+212 5 00 00 00 00</a></div>
+          </div>
+          <div class="info-item">
+            <div class="label mono">Email</div>
+            <div class="value"><a href="mailto:contact@sarsardental.ma">contact@sarsardental.ma</a></div>
+          </div>
+          <div class="info-item">
+            <div class="label mono">Horaires</div>
+            <div class="value">Lun – Sam, 9h00 – 19h00</div>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps?q=Marrakech,Morocco&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localisation du cabinet Sarsar Dental à Marrakech">
+            </iframe>
+          </div>
+        </div>
+
+        <div>
+          <!--
+            FORMULAIRE — voir les instructions de configuration Formspree
+            fournies après ce fichier pour activer l'envoi vers votre email.
+          -->
+          <form id="appointment-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="field-row">
+              <div class="field">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" name="nom" required>
+              </div>
+              <div class="field">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="soin">Soin souhaité</label>
+                <select id="soin" name="soin" required>
+                  <option value="" disabled selected>Sélectionner un soin</option>
+                  <option value="Nettoyage">Nettoyage</option>
+                  <option value="Détartrage">Détartrage</option>
+                  <option value="Blanchiment dentaire">Blanchiment dentaire</option>
+                  <option value="Chirurgie dentaire">Chirurgie dentaire</option>
+                  <option value="Soins conservateurs">Soins conservateurs</option>
+                  <option value="Orthodontie">Orthodontie</option>
+                  <option value="Autre / consultation générale">Autre / consultation générale</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="date">Date souhaitée</label>
+                <input type="date" id="date" name="date">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message (facultatif)</label>
+              <textarea id="message" name="message" placeholder="Précisez tout détail utile pour votre rendez-vous..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Envoyer la demande</button>
+
+            <div class="form-status" id="form-status"></div>
+
+            <p class="form-note">En soumettant ce formulaire, votre demande est transmise directement à notre équipe par email. Aucune donnée n'est partagée avec des tiers.</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">SARSAR<span style="color:var(--accent)">.</span>DENTAL</div>
+        <p class="f-desc">Cabinet dentaire de précision à Marrakech. Une médecine dentaire moderne, rigoureuse et discrète.</p>
+      </div>
+      <div>
+        <h4 class="mono">Navigation</h4>
+        <ul>
+          <li><a href="#home">Accueil</a></li>
+          <li><a href="#about">Cabinet</a></li>
+          <li><a href="#services">Soins</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mono">Soins</h4>
+        <ul>
+          <li><a href="#services">Nettoyage</a></li>
+          <li><a href="#services">Détartrage</a></li>
+          <li><a href="#services">Blanchiment</a></li>
+          <li><a href="#services">Chirurgie</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mono">Contact</h4>
+        <ul>
+          <li><a href="tel:+212500000000">+212 5 00 00 00 00</a></li>
+          <li><a href="mailto:contact@sarsardental.ma">contact@sarsardental.ma</a></li>
+          <li>Marrakech, Maroc</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sarsar Dental. Tous droits réservés.</span>
+      <span>Marrakech, Maroc</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth-scroll active state could go here if needed later.
+
+  const form = document.getElementById('appointment-form');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const submitBtn = form.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        status.textContent = 'Votre demande a bien été envoyée. Nous vous recontactons sous 24h.';
+        status.className = 'form-status show success';
+        form.reset();
+      } else {
+        throw new Error('Erreur réseau');
+      }
+    } catch (err) {
+      status.textContent = "Une erreur est survenue. Merci de nous appeler directement au +212 5 00 00 00 00.";
+      status.className = 'form-status show error';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Envoyer la demande';
+    }
+  });
+</script>
+
+</body>
+</html>
